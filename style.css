@@ -1,0 +1,394 @@
+/* =========================================================
+   Colours. The accent is the navy of the LaTeX CV.
+   ========================================================= */
+:root {
+  --paper: #ffffff;
+  --ink: #1d2733;
+  --muted: #5c6b7a;
+  --line: #e3e8ee;
+  --accent: #1f4e79;
+  --accent-soft: #eaf1f8;
+  --tint: #f5f7f9;
+  color-scheme: light;
+
+  --measure: 46rem;   /* page width */
+  --gutter: 8rem;     /* column with dates and labels */
+  --gap: 1.75rem;     /* space between that column and the text */
+}
+
+:root[data-theme="dark"] {
+  --paper: #0f1720;
+  --ink: #e6ebf0;
+  --muted: #9aa8b6;
+  --line: #243140;
+  --accent: #8fb9e6;
+  --accent-soft: #172434;
+  --tint: #141f2a;
+  color-scheme: dark;
+}
+
+/* Without JavaScript the toggle can't work, so just follow the system setting */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --paper: #0f1720;
+    --ink: #e6ebf0;
+    --muted: #9aa8b6;
+    --line: #243140;
+    --accent: #8fb9e6;
+    --accent-soft: #172434;
+    --tint: #141f2a;
+    color-scheme: dark;
+  }
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 106.25%;            /* 17px with default browser settings */
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;      /* keeps section titles clear of the top bar */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.65;
+  font-kerning: normal;
+}
+
+h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.3; }
+p, ul, dl, dd { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+a:hover { text-decoration: underline; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 20;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--paper);
+}
+.skip:focus { top: 0.75rem; }
+
+/* =========================================================
+   Top bar
+   ========================================================= */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-inner {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0.7rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.brand { margin-right: auto; font-weight: 700; color: var(--ink); }
+.brand:hover { text-decoration: none; }
+
+.topbar nav { display: flex; gap: 1.4rem; font-size: 0.9rem; }
+.topbar nav a { color: var(--muted); white-space: nowrap; }
+.topbar nav a:hover { color: var(--ink); text-decoration: none; }
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin: -0.2rem -0.45rem -0.2rem 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--ink); background: var(--accent-soft); }
+.theme-toggle svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+html:not([data-theme]) .theme-toggle { display: none; }
+
+/* Short cross-fade when the theme is switched */
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::after {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease !important;
+}
+
+/* =========================================================
+   Page
+   ========================================================= */
+main {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+main > section { margin-top: 4.5rem; }
+
+/* ---------- About ---------- */
+main > .hero {
+  margin-top: 0;
+  padding-top: 4.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12.5rem;
+  gap: 3rem;
+  align-items: start;
+}
+
+h1 {
+  font-size: clamp(2.3rem, 1.6rem + 3vw, 3.1rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+h1 .first { color: var(--accent); }
+h1 .last { font-weight: 700; }
+
+.role { margin-top: 0.7rem; }
+.role, .place { color: var(--muted); text-wrap: balance; }
+
+.bio { margin-top: 1.6rem; }
+.bio p + p { margin-top: 0.9rem; }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin-top: 1.6rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+.links a { display: inline-flex; align-items: center; gap: 0.45rem; }
+.links svg { width: 1rem; height: 1rem; fill: currentColor; }
+
+.portrait {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-top: 0.35rem;
+  background: var(--line);
+}
+
+/* ---------- Section titles (rule after the title, as in the CV) ---------- */
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.group {
+  margin: 2.4rem 0 1.1rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+h2 + .group { margin-top: 0; }
+
+/* ---------- Entries: date or label on the left, text on the right ---------- */
+.entry {
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+  column-gap: var(--gap);
+  align-items: baseline;
+}
+.entry + .entry { margin-top: 1.5rem; }
+
+.when {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.text > * + * { margin-top: 0.3rem; }
+.text h3, .text h4 { font-size: 1rem; overflow-wrap: anywhere; }
+.text .meta { margin-top: 0.1rem; color: var(--muted); font-size: 0.92rem; }
+.actions a + a { margin-left: 1rem; }
+
+.contact .entry + .entry { margin-top: 0.5rem; }
+
+.empty,
+.more {
+  margin-left: calc(var(--gutter) + var(--gap));
+}
+.empty { color: var(--muted); font-style: italic; }
+.more { margin-top: 1.8rem; }
+
+/* ---------- Website preview: the real page, drawn wide and scaled down ---------- */
+.text > .site-preview { margin-top: 0.9rem; }
+
+.site-preview {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.site-preview:hover { border-color: var(--accent); }
+
+.site-preview-bar {
+  padding: 0.4rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--tint);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.site-preview-bar a { color: var(--muted); }
+.site-preview-bar a:hover { text-decoration: none; }
+/* the link stretches over the whole preview, so a click anywhere opens the site */
+.site-preview-bar a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.site-preview-bar a:focus-visible { outline: none; }
+.site-preview-bar a:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+
+.site-preview-view {
+  --zoom: 2.25;            /* the page is drawn 2.25 times wider than the frame, then scaled down */
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.site-preview-view iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--zoom) * 100%);
+  height: calc(var(--zoom) * 100%);
+  border: 0;
+  transform: scale(calc(1 / var(--zoom)));
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+/* ---------- Photos ---------- */
+.photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.photos img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+footer p { padding-top: 1.5rem; border-top: 1px solid var(--line); }
+
+/* =========================================================
+   Small screens
+   ========================================================= */
+@media (max-width: 640px) {
+  html { font-size: 100%; scroll-padding-top: 6.5rem; }
+
+  .topbar-inner { flex-wrap: wrap; row-gap: 0.3rem; padding: 0.6rem 1.25rem; }
+  .topbar nav {
+    order: 3;
+    width: 100%;
+    gap: 1.2rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .topbar nav::-webkit-scrollbar { display: none; }
+
+  main { padding: 0 1.25rem 3rem; }
+  footer { padding: 0 1.25rem 2.5rem; }
+  main > section { margin-top: 3.5rem; }
+
+  main > .hero { grid-template-columns: 1fr; gap: 1.6rem; padding-top: 2.25rem; }
+  .portrait { order: -1; width: 8.5rem; margin-top: 0; }
+
+  .entry { grid-template-columns: 1fr; }
+  .when { margin-bottom: 0.1rem; }
+  .contact .entry { grid-template-columns: 4.5rem minmax(0, 1fr); column-gap: 1rem; }
+  .empty, .more { margin-left: 0; }
+
+  /* photos become a row you can swipe through */
+  .photos {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 72%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 -1.25rem;
+    padding: 0 1.25rem;
+    scroll-padding: 0 1.25rem;
+    scrollbar-width: none;
+  }
+  .photos::-webkit-scrollbar { display: none; }
+  .photos img { scroll-snap-align: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html.theme-fade,
+  html.theme-fade *,
+  html.theme-fade *::after { transition: none !important; }
+}
